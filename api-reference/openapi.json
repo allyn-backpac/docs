@@ -128,6 +128,142 @@
           }
         }
       }
+    },
+        "/platform/network-key/view/:chain/:network/:key": {
+      "get": {
+        "summary": "Retrieve a specific Network Key with a viewable key",
+        "description": "Fetches a Network Key by its chain, network, and key. Validates the key against the schema before returning. Returns 404 if not found or 400 if validation fails.",
+        "tags": [
+          "Network Key",
+          "View",
+          "Platform"
+        ],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "chain",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The blockchain chain (e.g., ethereum, solana)"
+          },
+          {
+            "name": "network",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The network name (e.g., mainnet, testnet)"
+          },
+          {
+            "name": "key",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "The network key identifier"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Network Key successfully retrieved",
+            "headers": {
+              "x-backpac-region": {
+                "description": "Worker Region",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-backpac-api-version": {
+                "description": "Backpac API Version",
+                "schema": {
+                  "type": "string"
+                }
+              },
+              "x-backpac-worker-id": {
+                "description": "Worker Identifier",
+                "schema": {
+                  "type": "string"
+                }
+              }
+            },
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": true
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Network Key Fetched"
+                    },
+                    "data": {
+                      "$ref": "#/components/schemas/NetworkKey"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data or validation error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "Internal error: Invalid network key data"
+                    },
+                    "details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Network Key not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": {
+                      "type": "boolean",
+                      "example": false
+                    },
+                    "message": {
+                      "type": "string",
+                      "example": "API Key nk-abcdef123456 not found"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "webhooks": {
